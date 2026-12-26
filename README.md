@@ -2,7 +2,7 @@
 
 I'm a software engineering student at Haliç University in Istanbul. I build **eventAS**, an app that connects event companies with part-time staff. It handles shifts, QR check-in, earnings, group chat and voice calls.
 
-**[Website](https://eventastr.com)** · **[App Store](https://apps.apple.com/app/id6804804420)** · **[Google Play](https://play.google.com/store/apps/details?id=com.eventas.app)** · **[LinkedIn](https://linkedin.com/in/ege-kavlak-105b27252)**
+**[My site](https://egekavlak.duckdns.org)** · **[eventAS](https://eventastr.com)** · **[App Store](https://apps.apple.com/app/id6804804420)** · **[Google Play](https://play.google.com/store/apps/details?id=com.eventas.app)** · **[LinkedIn](https://linkedin.com/in/ege-kavlak-105b27252)**
 
 ## Projects
 
@@ -32,6 +32,7 @@ I'm a software engineering student at Haliç University in Istanbul. I build **e
 <a href="https://github.com/egekavlak/portfolio"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./3d/portfolio-still.png" /><img src="./3d/portfolio.webp" width="100%" alt="3D browser window with a moving cursor" /></picture></a>
 <h3><a href="https://github.com/egekavlak/portfolio">Portfolio site</a></h3>
 <p>My own site, with an admin panel, blog, CV page and browser-based tools.</p>
+<p><a href="https://egekavlak.duckdns.org">Visit the site</a></p>
 <sub>PHP, SQLite, JavaScript</sub>
 </td>
 </tr>
