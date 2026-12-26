@@ -1,8 +1,8 @@
 <a href="https://eventastr.com"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./3d/hero-still.png" /><img src="./3d/hero.webp" width="100%" alt="Ege Kavlak, mobile app developer. A 3D phone scans a QR code in eventAS and checks in." /></picture></a>
 
-I'm a software engineering student at Haliç University in Istanbul. I build **eventAS**, an app that connects event companies with part-time staff. It handles shifts, QR check-in, earnings, group chat and voice calls.
+I'm a software engineering student at Haliç University in Istanbul. I build **[eventAS](https://eventastr.com)**, an app that connects event companies with part-time staff. It handles shifts, QR check-in, earnings, group chat and voice calls.
 
-**[My site](https://egekavlak.duckdns.org)** · **[eventAS](https://eventastr.com)** · **[App Store](https://apps.apple.com/app/id6804804420)** · **[Google Play](https://play.google.com/store/apps/details?id=com.eventas.app)** · **[LinkedIn](https://linkedin.com/in/ege-kavlak-105b27252)**
+**[My site](https://egekavlak.duckdns.org)** · **[eventastr.com](https://eventastr.com)** · **[App Store](https://apps.apple.com/app/id6804804420)** · **[Google Play](https://play.google.com/store/apps/details?id=com.eventas.app)** · **[LinkedIn](https://linkedin.com/in/ege-kavlak-105b27252)**
 
 ## Projects
 
