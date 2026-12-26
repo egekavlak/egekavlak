@@ -1,11 +1,11 @@
-// Draws assets/stats-*.svg and assets/snake-*.svg from public GitHub data. No dependencies.
+// Draws the numbers, languages and snake graphics from public GitHub data. No dependencies.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const USER = "egekavlak";
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 const THEMES = {
-  dark: { text: "#f0f3f6", muted: "#9198a1", empty: "#1b212a", accent: "#7b9cff", snake: "#f0f3f6", levels: ["#2b3a66", "#42599c", "#5f7bcc", "#7b9cff"] },
-  light: { text: "#1f2328", muted: "#59636e", empty: "#ebeef2", accent: "#3b62d9", snake: "#1f2328", levels: ["#c3d0f7", "#93aaf0", "#6483e3", "#3b62d9"] },
+  dark: { card: "#151b23", text: "#f0f3f6", muted: "#9198a1", empty: "#1b212a", accent: "#8fabff", snake: "#f0f3f6", levels: ["#2b3a66", "#42599c", "#5f7bcc", "#7b9cff"] },
+  light: { card: "#f4f6f9", text: "#1f2328", muted: "#59636e", empty: "#ebeef2", accent: "#3b62d9", snake: "#1f2328", levels: ["#c3d0f7", "#93aaf0", "#6483e3", "#3b62d9"] },
 };
 
 const headers = { "User-Agent": "profile-readme" };
@@ -37,21 +37,28 @@ const langs = Object.entries(bytes).sort((a, b) => b[1] - a[1]).slice(0, 5).map(
 const rest = 1 - langs.reduce((a, l) => a + l.share, 0);
 if (rest > 0.005) langs.push({ name: "Other", share: rest });
 
-function stats(t) {
-  const nums = [[total, "contributions in the last year"], [activeDays, "active days"], [repos.length, "public projects"]];
-  const opacity = [1, 0.78, 0.58, 0.42, 0.28, 0.16];
-  let x = 0;
+function numbers(t) {
+  const nums = [[total, "contributions"], [activeDays, "active days"], [repos.length, "projects"]];
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="410" height="156" viewBox="0 0 410 156" role="img" aria-label="Last year: ${nums.map((n) => n.join(" ")).join(", ")}">
+<style>.n{font:600 38px ${FONT};fill:${t.text};letter-spacing:-1px}.k{font:15px ${FONT};fill:${t.muted}}.h{font:600 13px ${FONT};fill:${t.accent}}</style>
+<rect width="410" height="150" rx="16" fill="${t.card}"/><text class="h" x="22" y="36">Public activity, last year</text>
+${nums.map(([n, k], i) => `<text class="n" x="${22 + i * 138}" y="98">${n}</text><text class="k" x="${22 + i * 138}" y="124">${k}</text>`).join("")}
+</svg>\n`;
+}
+
+function languages(t) {
+  const opacity = [1, 0.78, 0.6, 0.45, 0.32, 0.2];
+  let x = 22;
   const bar = langs.map((l, i) => {
-    const w = l.share * 846;
-    const s = `<rect x="${x.toFixed(1)}" y="118" width="${Math.max(w - 3, 1).toFixed(1)}" height="8" rx="2" fill="${t.accent}" opacity="${opacity[i]}"/>`;
+    const w = l.share * 366;
+    const s = `<rect x="${x.toFixed(1)}" y="52" width="${Math.max(w - 3, 1).toFixed(1)}" height="8" rx="2" fill="${t.accent}" opacity="${opacity[i]}"/>`;
     x += w;
     return s;
   }).join("");
-  const legend = langs.map((l, i) => `<g transform="translate(${i * 141} 154)"><circle cx="5" cy="-5" r="5" fill="${t.accent}" opacity="${opacity[i]}"/><text x="16" class="l">${l.name.replace("Jupyter Notebook", "Jupyter")} ${Math.round(l.share * 100)}%</text></g>`).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 166" role="img" aria-label="${nums.map((n) => n.join(" ")).join(", ")}. Languages: ${langs.map((l) => `${l.name} ${Math.round(l.share * 100)}%`).join(", ")}">
-<style>.n{font:600 40px ${FONT};fill:${t.text};letter-spacing:-1px}.k{font:15px ${FONT};fill:${t.muted}}.l{font:14px ${FONT};fill:${t.muted}}</style>
-${nums.map(([n, k], i) => `<text class="n" x="${i * 282}" y="42">${n}</text><text class="k" x="${i * 282}" y="70">${k}</text>`).join("")}
-${bar}${legend}
+  const legend = langs.map((l, i) => `<g transform="translate(${22 + (i % 3) * 126} ${93 + Math.floor(i / 3) * 28})"><circle cx="5" cy="-5" r="5" fill="${t.accent}" opacity="${opacity[i]}"/><text x="16" class="k">${l.name.replace("Jupyter Notebook", "Jupyter")} ${Math.round(l.share * 100)}%</text></g>`).join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="410" height="156" viewBox="0 0 410 156" role="img" aria-label="Languages: ${langs.map((l) => `${l.name} ${Math.round(l.share * 100)}%`).join(", ")}">
+<style>.k{font:14px ${FONT};fill:${t.muted}}.h{font:600 13px ${FONT};fill:${t.accent}}</style>
+<rect width="410" height="150" rx="16" fill="${t.card}"/><text class="h" x="22" y="36">Languages</text>${bar}${legend}
 </svg>\n`;
 }
 
@@ -117,7 +124,8 @@ ${squares}${body}
 const dir_ = new URL("../assets/", import.meta.url);
 mkdirSync(dir_, { recursive: true });
 for (const [name, t] of Object.entries(THEMES)) {
-  writeFileSync(new URL(`stats-${name}.svg`, dir_), stats(t));
+  writeFileSync(new URL(`numbers-${name}.svg`, dir_), numbers(t));
+  writeFileSync(new URL(`languages-${name}.svg`, dir_), languages(t));
   writeFileSync(new URL(`snake-${name}.svg`, dir_), snake(t));
 }
 console.log(`${total} contributions, ${activeDays} active days, ${repos.length} repos, ${route.length} snake steps`);
