@@ -13,7 +13,7 @@
   <a href="https://eventastr.com"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/cards/link-eventas-light.svg" /><img src="./assets/cards/link-eventas-dark.svg" alt="eventastr.com" /></picture></a>
   <a href="https://apps.apple.com/app/id6804804420"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/cards/link-appstore-light.svg" /><img src="./assets/cards/link-appstore-dark.svg" alt="eventAS on the App Store" /></picture></a>
   <a href="https://play.google.com/store/apps/details?id=com.eventas.app"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/cards/link-play-light.svg" /><img src="./assets/cards/link-play-dark.svg" alt="eventAS on Google Play" /></picture></a>
-  <a href="https://egekavlak.duckdns.org"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/cards/link-site-light.svg" /><img src="./assets/cards/link-site-dark.svg" alt="My site" /></picture></a>
+  <a href="https://egekavlak.online"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/cards/link-site-light.svg" /><img src="./assets/cards/link-site-dark.svg" alt="My site" /></picture></a>
   <a href="https://linkedin.com/in/ege-kavlak-105b27252"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/cards/link-linkedin-light.svg" /><img src="./assets/cards/link-linkedin-dark.svg" alt="LinkedIn" /></picture></a>
 </p>
 
